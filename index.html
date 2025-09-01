@@ -1,61 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Sunilkumar N Dodamani</h1>
-    </header>
+  <header>
+    <div class="logo">MyPortfolio</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="dark-toggle">🌙</button>
+  </header>
 
-    <section class="about">
-        <p>Hello! I'm Sunilkumar, an aspiring fullStack developer. I love building websites and learning new technologies.</p>
-        <img src="images/profile.jpg" alt="Profile Picture" width="200" style="border-radius: 50%;">
-    </section>
+  <section class="hero">
+    <h1>Welcome to My Portfolio</h1>
+    <p>Showcasing my work and journey</p>
+    <a href="about.html" class="cta">Learn More</a>
+  </section>
 
-    <section class="skills">
-        <h2>My Skills</h2>
-        <ul>
-            <li>HTML & CSS</li>
-            <li>JavaScript (Beginner)</li>
-            <li>Problem Solving</li>
-            <li>Java</li>
-            <li>Sql</li>
-        </ul>
+  <section class="blog">
+    <h2>Latest Blog</h2>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <img src="images/blog1.jpg" alt="Blog 1">
+        <h3>Blog Title One</h3>
+        <p>Short description of the blog.</p>
+        <a href="#">Read More</a>
+      </article>
+      <article class="blog-card">
+        <img src="images/blog2.jpg" alt="Blog 2">
+        <h3>Blog Title Two</h3>
+        <p>Another short description.</p>
+        <a href="#">Read More</a>
+      </article>
+    </div>
+  </section>
 
-    </section>
-
-    <h2>My Hobbies :</h2>
-  <ul>
-    <li>Web Development</li>
-    <li>Graphic Design</li>
-    <li>Reading Tech Blogs</li>
-    <li>Playing Guitar</li>
-  </ul>
-
-    <section class="links">
-        <p>Connect with me: 
-            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
-        </p>
-    </section>
-
-    <section class="contact">
-        <h2>Contact Me</h2>
-        <form>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required><br><br>
-
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required><br><br>
-
-            <label for="message">Message:</label><br>
-            <textarea id="message" name="message" rows="4" cols="30" required></textarea><br><br>
-
-            <button type="submit">Submit</button>
-        </form>
-    </section>
+  <footer>
+    <p>Follow me:</p>
+    <a href="#">Twitter</a> | <a href="#">LinkedIn</a> | <a href="#">GitHub</a>
+  </footer>
 </body>
 </html>
