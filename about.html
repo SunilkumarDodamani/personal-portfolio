@@ -1,73 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - About</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Interactive personal portfolio with HTML, CSS, and JavaScript enhancements." />
+<link rel="stylesheet" href="assets/css/style.css" />
+<title>About — Day 4 Portfolio</title>
 </head>
 <body>
-  <header>
-    <div class="logo">MyPortfolio</div>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <button id="dark-toggle">🌙</button>
-  </header>
+<header class="site-header" role="banner">
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="Home">MyPortfolio</a>
+    <button id="themeToggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark">🌓</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <main>
-    <section>
-      <figure>
-        <img src="images/profile.jpg" alt="Profile">
-        <figcaption>Sunilkumar N Dodamani</figcaption>
-      </figure>
-    </section>
+<main class="container">
+  <section class="card shadow" aria-label="About me">
+    <div class="about">
+      <img class="avatar" src="assets/img/profile.jpg" alt="A stylized avatar placeholder" />
+      <div>
+        <h1>About Me</h1>
+        <p>I build fast, accessible web apps. Here are my core skills:</p>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Skills</h2>
-      <table>
-        <tr>
-          <th>Skill</th>
-          <th>Level</th>
-        </tr>
-        <tr>
-          <td>HTML</td>
-          <td>Advanced</td>
-        </tr>
-        <tr>
-          <td>css</td>
-          <td>Advanced</td>
-        </tr>
-        <tr>
-          <td>JavaScript</td>
-          <td>Medium</td>
-        </tr>
-        <tr>
-          <td colspan="2">Team Collaboration</td>
-        </tr>
-      </table>
-    </section>
+  <section class="card shadow" aria-label="Skills progress bars">
+    <h2>Skills</h2>
+    <div class="skill" data-skill="90">
+      <label for="s-html">HTML</label>
+      <div class="bar"><span id="s-html" class="fill" style="width:0%"></span></div>
+      <div class="percent" aria-live="polite">0%</div>
+    </div>
+    <div class="skill" data-skill="70">
+      <label for="s-css">CSS</label>
+      <div class="bar"><span id="s-css" class="fill" style="width:0%"></span></div>
+      <div class="percent" aria-live="polite">0%</div>
+    </div>
+    <div class="skill" data-skill="50">
+      <label for="s-js">JavaScript</label>
+      <div class="bar"><span id="s-js" class="fill" style="width:0%"></span></div>
+      <div class="percent" aria-live="polite">0%</div>
+    </div>
+    <p class="hint">Bars animate when visible. Try scrolling!</p>
+  </section>
+</main>
 
-    <section class="timeline">
-      <h2>Career Timeline</h2>
-      <article>
-        <h3>2025- Developer</h3>
-        <p>Started working as a developer.</p>
-      </article>
-      <article>
-        <h3>2024 - Graduation</h3>
-        <p>Completed my Computer Science degree.</p>
-      </article>
-    </section>
-  </main>
+<footer class="site-footer" role="contentinfo">
+  <div id="clock" aria-live="polite" aria-label="Current time">--:--:--</div>
+  <p>© <span id="year"></span> Sunilkumar</p>
+</footer>
 
-  <footer>
-    <p>© 2025 MyPortfolio</p>
-  </footer>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

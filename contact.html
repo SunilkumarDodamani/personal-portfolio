@@ -1,70 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Contact</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Interactive personal portfolio with HTML, CSS, and JavaScript enhancements." />
+<link rel="stylesheet" href="assets/css/style.css" />
+<title>Contact — Day 4 Portfolio</title>
 </head>
 <body>
-  <header>
-    <div class="logo">MyPortfolio</div>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <button id="dark-toggle">🌙</button>
-  </header>
+<header class="site-header" role="banner">
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="Home">MyPortfolio</a>
+    <button id="themeToggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark">🌓</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <main>
-    <section class="contact-form">
-      <h2>Contact Me</h2>
-      <form>
-        <input type="text" placeholder="Name" required>
-        <input type="email" placeholder="Email" required>
-        <input type="tel" placeholder="Phone">
-        <input type="text" placeholder="Subject">
-        <textarea placeholder="Message"></textarea>
+<main class="container">
+  <section class="card shadow" aria-label="Contact form">
+    <h1>Contact Me</h1>
+    <form id="contactForm" novalidate autocomplete="on" aria-describedby="formNote">
+      <p id="formNote">Fields marked * are required.</p>
 
-        <label for="topic">Topic:</label>
-        <select id="topic">
-          <option>General</option>
-          <option>Project</option>
-          <option>Feedback</option>
-        </select>
+      <div class="grid">
+        <label>
+          Name*<input type="text" id="name" name="name" required minlength="2" maxlength="50" aria-label="Your full name" />
+        </label>
 
-        <div>
-          <label><input type="radio" name="contact" checked>Email</label>
-          <label><input type="radio" name="contact">Phone</label>
-        </div>
+        <label>
+          Email*<input type="email" id="email" name="email" required aria-label="Your email address" />
+        </label>
 
-        <input type="file">
+        <label>
+          Phone<input type="tel" id="phone" name="phone" pattern="^\\d{7,15}$" maxlength="15" aria-label="Your phone number, digits only" />
+        </label>
 
-        <button type="submit" class="cta">Send</button>
-      </form>
-    </section>
+        <label>
+          Age<input type="number" id="age" name="age" min="1" max="120" step="1" aria-label="Your age" />
+        </label>
+      </div>
 
-    <section class="map">
-     <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124738.36909919947!2d76.5532864919945!3d12.310801132244471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf70381d572ef9%3A0x2b89ece8c0f8396d!2sMysuru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1693575360000!5m2!1sen!2sin"
-        width="100%"
-        height="450"
-        style="border:0;"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+      <label>
+        Message*<textarea id="message" name="message" required minlength="10" maxlength="500" aria-label="Your message"></textarea>
+      </label>
 
+      <div class="password-row">
+        <label>
+          Password*<input type="password" id="password" required minlength="6" aria-label="Create a password" />
+        </label>
+        <button type="button" id="togglePwd" class="btn" aria-controls="password">Show/Hide Password</button>
+      </div>
 
-    </section>
-  </main>
+      <div id="formErrors" class="errors" role="alert" aria-live="assertive"></div>
+      <button type="submit" class="btn primary">Send</button>
+      <div id="successMsg" class="success" role="status" aria-live="polite" hidden>Form Submitted Successfully ✅</div>
+    </form>
+  </section>
 
-  <footer>
-    <p>© 2025 MyPortfolio</p>
-  </footer>
+  <section class="card shadow" aria-label="Practice buttons">
+    <h2>JS Practice</h2>
+    <div class="btn-row">
+      <button id="changeBg" class="btn">Change Background</button>
+      <div class="counter">
+        <button id="minus" class="btn" aria-label="Decrease">–</button>
+        <span id="count" aria-live="polite">0</span>
+        <button id="plus" class="btn" aria-label="Increase">+</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div id="clock" aria-live="polite" aria-label="Current time">--:--:--</div>
+  <p>© <span id="year"></span> Sunilkumar</p>
+</footer>
+
+<script src="assets/js/main.js"></script>
 </body>
 </html>

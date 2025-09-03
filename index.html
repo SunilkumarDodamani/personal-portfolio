@@ -1,52 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Home</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Interactive personal portfolio with HTML, CSS, and JavaScript enhancements." />
+<link rel="stylesheet" href="assets/css/style.css" />
+<title> Portfolio</title>
 </head>
 <body>
-  <header>
-    <div class="logo">MyPortfolio</div>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <button id="dark-toggle">🌙</button>
-  </header>
+<header class="site-header" role="banner">
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="Home">MyPortfolio</a>
+    <button id="themeToggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark">🌓</button>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <section class="hero">
-    <h1>Welcome to My Portfolio</h1>
-    <p>Showcasing my work and journey</p>
-    <a href="about.html" class="cta">Learn More</a>
-  </section>
-
-  <section class="blog">
-    <h2>Latest Blog</h2>
-    <div class="blog-grid">
-      <article class="blog-card">
-        <img src="images/blog1.jpg" alt="Blog 1">
-        <h3>Blog Title One</h3>
-        <p>Short description of the blog.</p>
-        <a href="#">Read More</a>
-      </article>
-      <article class="blog-card">
-        <img src="images/blog2.jpg" alt="Blog 2">
-        <h3>Blog Title Two</h3>
-        <p>Another short description.</p>
-        <a href="#">Read More</a>
-      </article>
+<main class="container">
+  <section class="hero card shadow" aria-label="Welcome section">
+    <img src="assets/img/slide1.jpg" alt="Gradient banner saying Welcome" class="hero-img" />
+    <div class="hero-content">
+      <h1 id="greeting" class="mb-8">Hello!</h1>
+      <p>I'm <strong>Sunilkumar</strong>, a developer who loves clean code and delightful UX.</p>
+      <div class="actions">
+        <a class="btn primary" href="about.html" title="Go to About Page">Explore Skills</a>
+        <a class="btn" href="contact.html" title="Go to Contact Page">Get in Touch</a>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <p>Follow me:</p>
-    <a href="#">Twitter</a> | <a href="#">LinkedIn</a> | <a href="#">GitHub</a>
-  </footer>
+  <section class="slider card shadow" aria-label="Image slider">
+    <div class="slider-window overflow-hidden">
+      <img id="sliderImg" src="assets/img/slide1.jpg" alt="Slider image" />
+    </div>
+    <div class="slider-controls">
+      <button id="prevBtn" class="btn" aria-label="Previous image">Prev</button>
+      <button id="nextBtn" class="btn" aria-label="Next image">Next</button>
+    </div>
+  </section>
+
+  <section class="faq card shadow" aria-label="Frequently Asked Questions">
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" aria-controls="a1">What technologies are used?</button>
+      <div class="faq-a" id="a1">
+        <p>HTML5, modern CSS (variables, transitions, animations), and vanilla JavaScript for interactivity.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" aria-controls="a2">Can I switch themes?</button>
+      <div class="faq-a" id="a2">
+        <p>Yes! Toggle the theme using the moon icon — it's persisted with localStorage.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div id="clock" aria-live="polite" aria-label="Current time">--:--:--</div>
+  <p>© <span id="year"></span> Sunilkumar</p>
+</footer>
+
+<script src="assets/js/main.js"></script>
 </body>
 </html>
