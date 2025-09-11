@@ -1,70 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Interactive personal portfolio with HTML, CSS, and JavaScript enhancements." />
-<link rel="stylesheet" href="assets/css/style.css" />
-<title> Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-<header class="site-header" role="banner">
-  <nav class="nav" role="navigation" aria-label="Primary">
-    <a class="brand" href="index.html" aria-label="Home">MyPortfolio</a>
-    <button id="themeToggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark">🌓</button>
-    <ul class="nav-links">
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MyPortfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
   </nav>
-</header>
 
-<main class="container">
-  <section class="hero card shadow" aria-label="Welcome section">
-    <img src="assets/img/slide1.jpg" alt="Gradient banner saying Welcome" class="hero-img" />
-    <div class="hero-content">
-      <h1 id="greeting" class="mb-8">Hello!</h1>
-      <p>I'm <strong>Sunilkumar</strong>, a developer who loves clean code and delightful UX.</p>
-      <div class="actions">
-        <a class="btn primary" href="about.html" title="Go to About Page">Explore Skills</a>
-        <a class="btn" href="contact.html" title="Go to Contact Page">Get in Touch</a>
+  <!-- Hero Section -->
+  <header class="bg-primary text-light text-center py-5">
+    <div class="container">
+      <h1 class="display-4">Hello!</h1>
+      <p class="lead">I'm <strong>Sunilkumar</strong>, a developer who loves clean code and delightful UX.</p>
+      <a href="about.html" class="btn btn-light btn-lg me-2">Explore Skills</a>
+      <a href="contact.html" class="btn btn-outline-light btn-lg">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Projects Carousel -->
+  <section class="container my-5">
+    <h2 class="text-center mb-4">My Projects</h2>
+    <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Project 1 -->
+        <div class="carousel-item active">
+          <div class="d-flex justify-content-center">
+            <div class="card shadow" style="width: 22rem;">
+              <img src="assets/img/slide1.jpg" class="card-img-top" alt="Project 1">
+              <div class="card-body text-center">
+                <h5 class="card-title">Project One</h5>
+                <p class="card-text">HTML, CSS, JS powered web app.</p>
+                <a href="#" class="btn btn-outline-primary">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div class="card shadow" style="width: 22rem;">
+              <img src="assets/img/slide2.jpg" class="card-img-top" alt="Project 2">
+              <div class="card-body text-center">
+                <h5 class="card-title">Project Two</h5>
+                <p class="card-text">Responsive Bootstrap project.</p>
+                <a href="#" class="btn btn-outline-success">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div class="card shadow" style="width: 22rem;">
+              <img src="assets/img/slide3.jpg" class="card-img-top" alt="Project 3">
+              <div class="card-body text-center">
+                <h5 class="card-title">Project Three</h5>
+                <p class="card-text">Interactive UI/UX design.</p>
+                <a href="#" class="btn btn-outline-danger">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="2"></button>
       </div>
     </div>
   </section>
 
-  <section class="slider card shadow" aria-label="Image slider">
-    <div class="slider-window overflow-hidden">
-      <img id="sliderImg" src="assets/img/slide1.jpg" alt="Slider image" />
-    </div>
-    <div class="slider-controls">
-      <button id="prevBtn" class="btn" aria-label="Previous image">Prev</button>
-      <button id="nextBtn" class="btn" aria-label="Next image">Next</button>
+  <!-- FAQ Section -->
+  <section class="container my-5">
+    <h2 class="mb-4 text-center">FAQ</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="q1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">
+            What technologies are used?
+          </button>
+        </h2>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">HTML5, CSS, Bootstrap, JavaScript.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="q2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">
+            Can I switch themes?
+          </button>
+        </h2>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">Yes! Dark/light themes can be applied with CSS/JS.</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="faq card shadow" aria-label="Frequently Asked Questions">
-    <h2>FAQ</h2>
-    <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="a1">What technologies are used?</button>
-      <div class="faq-a" id="a1">
-        <p>HTML5, modern CSS (variables, transitions, animations), and vanilla JavaScript for interactivity.</p>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="a2">Can I switch themes?</button>
-      <div class="faq-a" id="a2">
-        <p>Yes! Toggle the theme using the moon icon — it's persisted with localStorage.</p>
-      </div>
-    </div>
-  </section>
-</main>
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3">
+    <div id="clock">--:--:--</div>
+    <p class="mb-0">© <span id="year"></span> Sunilkumar</p>
+  </footer>
 
-<footer class="site-footer" role="contentinfo">
-  <div id="clock" aria-live="polite" aria-label="Current time">--:--:--</div>
-  <p>© <span id="year"></span> Sunilkumar</p>
-</footer>
-
-<script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setInterval(()=>{document.getElementById("clock").textContent=new Date().toLocaleTimeString();},1000);
+  </script>
 </body>
 </html>
